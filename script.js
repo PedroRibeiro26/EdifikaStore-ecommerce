@@ -1,9 +1,13 @@
-async function carregaProdutos(termo = '') {
+async function carregaProdutos(termo = '', categoria = '') {
   const container = document.getElementById("lista-produtos");
-  // busca os dados na api
-  const url = termo
-  ? `https://dummyjson.com/products/search?q=${encodeURIComponent(termo)}&limit=30`
-  : 'https://dummyjson.com/products?limit=30';
+
+  let url = 'https://dummyjson.com/products?limit=30';
+
+  if (categoria) {
+    url = `https://dummyjson.com/products/category/${categoria}?limit=30`;
+  } else if (termo) {
+    url = `https://dummyjson.com/products/search?q=${encodeURIComponent(termo)}&limit=30`;
+  }
   const resposta = await fetch(url);
   const dados = await resposta.json();
   
@@ -33,7 +37,75 @@ async function carregaProdutos(termo = '') {
   });
 }
 
-//busca produto
+// Dicionário opcional para exibir os nomes em português nos botões
+const traducoesCategorias = {
+    "beauty": "Beleza",
+    "fragrances": "Fragrâncias",
+    "furniture": "Móveis",
+    "groceries": "Supermercado",
+    "home-decoration": "Decoração",
+    "kitchen-accessories": "Cozinha",
+    "laptops": "Notebooks",
+    "mens-shirts": "Camisas Masculinas",
+    "mens-shoes": "Calçados Masculinos",
+    "mens-watches": "Relógios Masculinos",
+    "mobile-accessories": "Acessórios Celular",
+    "smartphones": "Smartphones",
+    "sports-accessories": "Esportes",
+    "sunglasses": "Óculos de Sol"
+};
+
+// carrega os produtos por catetorias
+async function carregarCategorias() {
+    const containerCategorias = document.getElementById("lista-categorias");
+    // se nao clicar em nenhuma categoria encerra a funcao
+    if (!containerCategorias) return;
+
+    // consulta no produto no end poist categorias
+    const resposta = await fetch('https://dummyjson.com/products/category-list');
+    // converte os dados
+    const categorias = await resposta.json();
+
+    // Pega as 8 primeiras categorias para não poluir a tela (ou use todas se preferir)
+    const principais = categorias.slice(0, 8);
+
+    // carrega as pilulas na tela - Botão padrão "Todos" já inicia ativo
+    containerCategorias.innerHTML = `
+        <button type="button" class="btn-category active" data-category="">
+            Todos
+        </button>
+    `;
+
+    // percorre a lista categorias e adiciona os botoes na tela
+    principais.forEach(item => {
+        const nomeExibicao = traducoesCategorias[item] || item.replace('-', ' ');
+        containerCategorias.innerHTML += `
+            <button type="button" class="btn-category" data-category="${item}">
+                ${nomeExibicao}
+            </button>
+        `;
+    });
+
+    // Adiciona evento de clique em cada pílula
+    const botoes = containerCategorias.querySelectorAll(".btn-category");
+    botoes.forEach(botao => {
+        botao.addEventListener("click", () => {
+            // Remove 'active' de todos e marca apenas o clicado
+            botoes.forEach(b => b.classList.remove("active"));
+            botao.classList.add("active");
+
+            // Limpa o campo de busca textual para evitar conflito visual
+            document.getElementById("campo-busca").value = '';
+
+            // pega a categoria selecionada e chama a funcao com essa informação
+            const categoriaSelecionada = botao.getAttribute("data-category");
+            carregaProdutos('', categoriaSelecionada);
+        });
+    });
+}
+
+// Inicializa categorias e produtos
+carregarCategorias();
 carregaProdutos();
 
 // busca produto pela barra de pesquisa
