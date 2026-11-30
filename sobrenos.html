@@ -11,26 +11,33 @@
 </head>
 <body>
     <!----------------------------- area do header - lado esquerdo ------------------------------>
-    <nav style="position: sticky; top: 0; z-index: 1;" class="navbar navbar-expand-lg" data-bs-target="#menu" id="header">
-        <div class="container">
-            <a style="text-decoration: none;" class="navbar text-white fs-5" href="index.html">EdifikaStore</a>
-            <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Alternar navegação">☰</button>
-            <!-- lado direito do header -->
-            <div class="collapse navbar-collapse justify-content-end" id="menu">
-                <ul class="navbar-nav align-items-center">
-                    <li class="nav-item"><a class="nav-link fs-5">Carrinho</a></li> 
-                    <li class="nav-item"><a class="nav-link fs-5" href="sobrenos.html">Sobre nós</a></li>
-                    <li class="nav-item"><a class="nav-link fs-5" href="contato.html">Contato</a></li>
-                    <!-- logo -->
-                    <li class="nav-item ms-lg-3">
-                        <a class="btn d-flex align-items-center px-3 py-2" href="index.html">
-                            <img src="assets/logo.png" alt="logo-empresa" width="40" height="40" class="rounded-circle">
-                        </a >
-                    </li>
-                </ul>
+    <header style="position:sticky; top: 0; z-index: 1;">
+        <nav class="navbar navbar-expand-lg">
+            <!-- lado esquerdo do header -->
+            <div class="container">
+                <a class="navbar-brand text-white" href="#">Edifika Store</a>
+
+                <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><i class="bi bi-list"></i></button>
+
+                <!-- lado direito do header-->
+                 <div class="collapse navbar-collapse justify-content-end" id="menu">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Carrinho</a></li> <!-- colocar funcionalidade de carrinho -->
+                        <li class="nav-item"><a class="nav-link" href="sobrenos.html">Sobre nós</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                
+                        <!-- logo no final do header -->
+                        <li class="nav-item ms-lg-3">
+                            <a class="btn btn-light d-flex align-items-center px-3 py-2" href="index.html">
+                                <img src="assets/logo.png" alt="logo-empresa-edifika" width="40" height="40" class="rounded-circle">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
     <!------------------ Hero section da senao inicial ---------------------->
     <section class="about-hero">
         <h1 class="display-4 fw-bold">Quem Somos</h1>
