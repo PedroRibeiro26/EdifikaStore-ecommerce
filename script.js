@@ -1,12 +1,12 @@
 async function carregaProdutos(termo = '', categoria = '') {
   const container = document.getElementById("lista-produtos");
 
-  let url = 'https://dummyjson.com/products?limit=30';
+  let url = 'https://edifikastore-api.onrender.com/products?limit=30';
 
   if (categoria) {
-    url = `https://dummyjson.com/products/category/${categoria}?limit=30`;
+        url = `https://edifikastore-api.onrender.com/products?category=${categoria}`;
   } else if (termo) {
-    url = `https://dummyjson.com/products/search?q=${encodeURIComponent(termo)}&limit=30`;
+    url = `https://edifikastore-api.onrender.com/products?q=${encodeURIComponent(termo)}&limit=30`;
   }
   const resposta = await fetch(url);
   const dados = await resposta.json();
@@ -23,13 +23,12 @@ async function carregaProdutos(termo = '', categoria = '') {
     const cardHTML = `
       <div class="col-12 col-md-4 col-lg-3 mb-4 mt-3 d-flex">
         <div class="product-card">
-          <img src="${produto.thumbnail}" alt="${produto.title}" class="product-image"/>
+          <img src="https://edifikastore-api.onrender.com${produto.thumbnail}" alt="${produto.title}" class="product-image"/>
           <div class="product-info">
             <h3 class="product-title">${produto.title}</h3>
             <p class="product-description">${produto.description}</p>
-          <div class="product-price mt-auto">R$ ${produto.price}</div>
+          <div class="product-price mt-auto">${produto.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
             <button class="btn-buy" data-name="${produto.title}" data-price="${produto.price}" data-image="${produto.thumbnail}">Compra Agora</button>
-            
           </div>
         </div>
         </div>`;  
@@ -40,20 +39,12 @@ async function carregaProdutos(termo = '', categoria = '') {
 
 // Dicionário opcional para exibir os nomes em português nos botões
 const traducoesCategorias = {
-    "beauty": "Beleza",
-    "fragrances": "Fragrâncias",
-    "furniture": "Móveis",
-    "groceries": "Supermercado",
-    "home-decoration": "Decoração",
-    "kitchen-accessories": "Cozinha",
-    "laptops": "Notebooks",
-    "mens-shirts": "Camisas Masculinas",
-    "mens-shoes": "Calçados Masculinos",
-    "mens-watches": "Relógios Masculinos",
-    "mobile-accessories": "Acessórios Celular",
-    "smartphones": "Smartphones",
-    "sports-accessories": "Esportes",
-    "sunglasses": "Óculos de Sol"
+    "cimento-e-argamassa": "Cimento e Argamassa",
+    "alvenaria": "Alvenaria",
+    "ferramentas": "Ferramentas",
+    "tintas": "Tintas",
+    "eletrica": "Elétrica",
+    "hidraulica": "Hidráulica"
 };
 
 // carrega os produtos por catetorias
@@ -63,7 +54,7 @@ async function carregarCategorias() {
     if (!containerCategorias) return;
 
     // consulta no produto no end poist categorias
-    const resposta = await fetch('https://dummyjson.com/products/category-list');
+    const resposta = await fetch('https://edifikastore-api.onrender.com/categories');
     // converte os dados
     const categorias = await resposta.json();
 
@@ -145,7 +136,7 @@ document.addEventListener("click", function(event) {
         });
 
     // Carrega a imagem
-    document.getElementById("imagem-produto-modal").src = imagem;
+    document.getElementById("imagem-produto-modal").src = "https://edifikastore-api.onrender.com" + imagem;
 
     // Abre o modal
     const modal = new bootstrap.Modal(
