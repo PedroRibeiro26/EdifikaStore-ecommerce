@@ -1,28 +1,30 @@
 # EdifikaStore
-Projeto de um site e-commerce sobre Material de construção
+Projeto de um site de venda de materiais de construção, um protótipo de e-commerce que pode ser ajustado para qualquer comercio que deseja vender online.
 
 ---
 
 ## 📌 Escopo do Projeto  
 
 ### ✨ Funcionalidades Principais  
-- **Catálogo de Produtos** → Exibição dos produtos com imagens, descrições e categorias.  
-- **Busca de Produtos** → Barra de pesquisa para encontrar um produto desejado pelo nome.  
-- **Carrinho de Compras** → Adicionar produtos ao carrinho e visualizar o total da compra.  
+- **Catálogo de Produtos** → Exibição dos produtos com imagens, descrições, categorias e valores em Real (BRL).  
+- **Busca de Produtos** → Barra de pesquisa que procura em tempo real um produto desejado pelo nome fazendo a busca pela API.  
+- **Filtros por Categoria** → O usuário pode filtrar os produtos por categorias disponíveis na loja.
+- **Carrinho de Compras** → Adição e remoção de produtos no carrinho, controle de quantidades e cálculo automático do valor total.
 - **Pagamento via QR Code** → Geração de QR Code com os dados da transação.  
-- **Integração com APIs** →    
-  - [DummyJSON](https://dummyjson.com) para buscar dados fictícios (mock) para testes.
-  - API de QR Code para gerar o código de pagamento.  
+- **Integração com APIs** → Consumo assíncrono de dados reais de produtos via DummyJSON (EdifikaAPI) utilizando Fetch API e async/await.
+  - API pública de QR Code para gerar o código de pagamento.  
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas  
 
 ### Frontend  
-- **HTML5**, **CSS3**, **Bootstrap**, **JavaScript**
+- **HTML5, CSS3 e JavaScript (ES6+)** → Estrutura semântica, estilização customizada e lógica da aplicação.
+- **Bootstrap 5** → Grid responsivo, componentes de interface (cards, navbar, modais/offcanvas) e utilitários.
+- **Bootstrap Icons / Font Awesome** → Ícones para o carrinho, busca e elementos de navegação.
 
 ### Backend / Integrações  
-- **DummyJSON API** → informações sobre jogos  
+- **DummyJSON API / Edifika API** → Modificada internamente para virar API pessoal e buscar informações sobre os materiais de construção.  
 - **QR Code API** → geração do código de pagamento  
 
 ### Outras ferramentas  
@@ -32,17 +34,24 @@ Projeto de um site e-commerce sobre Material de construção
 
 ## 🎯 Objetivos  
 - Criar um site funcional que permita **buscar, filtrar, comprar e pagar por produtos online**.  
-- Utilizar **APIs externas** para enriquecer a experiência do usuário.  
-- Aplicar **boas práticas de desenvolvimento** (uso de Git/GitHub, organização de código, versionamento).  
+- Utilizar **APIs externas e internas** para enriquecer a experiência do usuário.  
+- Aplicar boas práticas de organização de código front-end, responsividade com Bootstrap 5 e versionamento com Git. 
 
 ---
 
 ## 💡 Motivo do Projeto  
-O projeto nasceu da pura necessidade de prática e do interesse em **explorar conceitos de comércio digital**, unindo diversão e aprendizado em uma aplicação.  
+O projeto nasceu da pura necessidade de prática e do interesse em **explorar conceitos de comércio digital**, unindo diversão e aprendizado profissional em uma aplicação.  
 
 ---
 
 ## 🚀 Como Executar o Projeto  
 1. Clone este repositório:  
    ```bash
-   git clone https://github.com/PedroRibeiro26/EdifikaStore-ecommerce.git
+   git clone [https://github.com/PedroRibeiro26/EdifikaStore-ecommerce.git]
+
+   cd nome-pasta
+
+   Execute o index.html
+   ```
+
+   ### Você pode acessar o projeto pelo link [EdifikaStore](https://edifikacommerce.vercel.app/)
