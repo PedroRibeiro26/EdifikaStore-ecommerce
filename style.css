@@ -63,7 +63,7 @@
 }
 
 .btn-buy {
-    background-color: rgb(0, 162, 255);
+    background-color: #f88d54;
     border: none;
     border-radius: 8px;
     color: white;
@@ -73,11 +73,11 @@
     width: 100%;
 }
 .btn-buy:hover {
-    background-color: rgb(62, 182, 252);
+    background-color: #eb6b26;
 }
 
 .navbar {
-    background: linear-gradient(90deg, rgb(0, 162, 255), rgb(62, 182, 252));
+    background: linear-gradient(90deg, #2B2E33, #424346);
     padding: 12px;
 }
 
@@ -99,21 +99,52 @@ h1 {
     text-align: center;
 }
 
-/* faz a barra de fora ficar azul */
+#carouselIndicators {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#carouselIndicators .carousel-item img {
+    width: 100%;
+    height: auto;       /* mantém a proporção original da imagem */
+    max-height: none;   /* anula qualquer limite de altura */
+    object-fit: contain;
+}
+
+
+/* faz a barra de fora ficar laranja */
 .barra-busca {
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .barra-busca:focus-within {
-    border-color: #86b7fe !important;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    border-color: #f3c5ad !important;
+    box-shadow: 0 0 0 0.25rem #f3c5ad;
+}
+
+.barra-busca button {
+    background-color: #f19665;
+    border-color: #f19665;
+}
+
+.barra-busca button:hover {
+    background-color: #F26B21;
+    border-color: #f19665;
+}
+
+.barra-busca button:active {
+    background-color: #2B2E33 !important;
+    border-color: #2B2E33 !important;
 }
 
 /* pilulas de categoria */
 .btn-category {
     background-color: #fff;
-    color: rgb(0, 78, 122);
-    border: 1px solid rgb(62, 182, 252);
+    color: #f88d54;
+    border: 1px solid #f1864d;
     border-radius: 50px;
     padding: 6px 18px;
     font-size: 0.9rem;
@@ -124,18 +155,19 @@ h1 {
 }
 
 .btn-category:hover {
-    background-color: #c0f5fc;
+    background-color: #ee9d71;
+    color: #fff;
 }
 
 .btn-category.active {
-    background-color: rgb(62, 182, 252);
+    background-color: #F26B21;
     color: #fff;
-    box-shadow: 0 4px 10px rgb(0, 162, 255);
+    box-shadow: 0 4px 10px #f18a52;
 }
 
 /* RODAPÉ */
 footer {
-    background: linear-gradient(90deg, rgb(0, 162, 255), rgb(62, 182, 252));
+    background: linear-gradient(90deg, #2B2E33, #46484d);
     color: #fff;
     font-family: Arial, sans-serif;
 }
@@ -183,17 +215,7 @@ footer {
     padding: 25px;
 }
 
-/**************** about hero *********************/
-
-.about-hero{
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/escritorio.jpg') center/cover no-repeat;
-    color: white;
-    text-align: center;
-    padding: 100px 20px;
-    width: 100%;
-}
-
-/***************** valores da empresa *******************/
+/* valores da empresa */
 .caixa{
     display: flex;
     flex-direction: row;
@@ -201,7 +223,7 @@ footer {
     justify-content: center;
 }
 .valores-card{
-    background-color: #00a2ff;
+    background-color: #2B2E33;
     color: #fff;
     border-radius: 15px;
     padding: 25px;
@@ -211,7 +233,7 @@ footer {
     cursor: pointer;
 }
 .valores-card:hover{
-    background-color: #1546a1;
+    background-color: #f18a52;
     transform: translate(-8px) scale(1.03);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
 }
@@ -229,7 +251,7 @@ footer {
     left: 100%;
 }
 
-/************** fotos dos colaboradores - team ***************/
+/* fotos dos colaboradores - team */
 .team img{
     width: 150px;
     height: 150px;
