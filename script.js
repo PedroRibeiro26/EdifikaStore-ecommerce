@@ -39,7 +39,7 @@ async function carregaProdutos(termo = '', categoria = '') {
 
 // Dicionário opcional para exibir os nomes em português nos botões
 const traducoesCategorias = {
-    "cimento-e-argamassa": "Cimento e Argamassa",
+    "cimento-e-argamassa": "Cimento & Argamassa",
     "alvenaria": "Alvenaria",
     "ferramentas": "Ferramentas",
     "tintas": "Tintas",
