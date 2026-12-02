@@ -235,7 +235,7 @@ footer {
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    height: 100%;
+    
 }
 .valores-card:hover{
     background-color: #f18a52;
