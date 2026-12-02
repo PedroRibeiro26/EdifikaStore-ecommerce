@@ -92,6 +92,7 @@
     color: #fff !important;
     font-weight: 500;
     transition: 0.3s;
+    font-size: large;
 }
 .nav-link:hover{
     color: black !important;

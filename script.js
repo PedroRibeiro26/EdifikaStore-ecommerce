@@ -20,18 +20,31 @@ async function carregaProdutos(termo = '', categoria = '') {
   }
 
   dados.products.forEach(produto => {
+    const imagemCompleta = `https://edifikastore-api.onrender.com${produto.thumbnail}`;
+
     const cardHTML = `
       <div class="col-12 col-md-4 col-lg-3 mb-4 mt-3 d-flex">
         <div class="product-card">
-          <img src="https://edifikastore-api.onrender.com${produto.thumbnail}" alt="${produto.title}" class="product-image"/>
+          <img src="${imagemCompleta}" alt="${produto.title}" class="product-image"/>
           <div class="product-info">
             <h3 class="product-title">${produto.title}</h3>
             <p class="product-description">${produto.description}</p>
-          <div class="product-price mt-auto">${produto.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
-            <button class="btn-buy" data-name="${produto.title}" data-price="${produto.price}" data-image="${produto.thumbnail}">Compra Agora</button>
+            <div class="product-price mt-auto">${produto.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+            <button class="btn-buy"
+                    data-id="${produto.id}"
+                    data-name="${produto.title}"
+                    data-price="${produto.price}"
+                    data-image="${imagemCompleta}">Compra Agora</button>
+            <button class="btn btn-outline-dark btn-sm w-100 mt-2 btn-add-cart" 
+                    data-id="${produto.id}" 
+                    data-name="${produto.title}" 
+                    data-price="${produto.price}" 
+                    data-image="${imagemCompleta}">
+              <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+            </button>
           </div>
         </div>
-        </div>`;  
+      </div>`;  
       //adiciona outros cards
       container.innerHTML += cardHTML;
   });
@@ -106,69 +119,49 @@ document.getElementById('form-busca').addEventListener('submit', (e) => {
   carregaProdutos(document.getElementById('campo-busca').value.trim());
 });
 
-/************** Pega o click do botao comprar ***************/
+/************** Funcao que adiciona produto ao carrinho ***************/
 
-document.addEventListener("click", function(event) {
-
-    const botao = event.target.closest(".btn-buy");
-
-    if (!botao) return;
-
-    // Recupera os dados do produto
+function adicionarAoCarrinho(botao) {
+    const id = Number(botao.dataset.id);
     const nome = botao.dataset.name;
     const preco = Number(botao.dataset.price);
     const imagem = botao.dataset.image;
 
-    // Guarda o produto selecionado
-    produtoSelecionado = {
-        nome: nome,
-        preco: preco,
-        imagem: imagem
-    };
+    let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    const itemExistente = carrinho.find(item => item.id === id);
 
-    // Preenche o modal
-    document.getElementById("nome-produto-modal").textContent = nome;
-
-    document.getElementById("preco-produto-modal").textContent =
-        preco.toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
+    if (itemExistente) {
+        itemExistente.quantidade += 1;
+    } else {
+        carrinho.push({
+            id: id,
+            nome: nome,
+            preco: preco,
+            imagem: imagem,
+            quantidade: 1
         });
+    }
 
-    // Carrega a imagem
-    document.getElementById("imagem-produto-modal").src = "https://edifikastore-api.onrender.com" + imagem;
+    localStorage.setItem('carrinho', JSON.stringify(carrinho));
+    return nome;
+}
 
-    // Abre o modal
-    const modal = new bootstrap.Modal(
-        document.getElementById("modalCompra")
-    );
+/************** Pega o click do botao Adicionar ao Carrinho ***************/
 
-    modal.show();
+document.addEventListener("click", function(event) {
+    const botaoCart = event.target.closest(".btn-add-cart");
+    if (!botaoCart) return;
 
+    const nome = adicionarAoCarrinho(botaoCart);
+    alert(`${nome} foi adicionado ao carrinho!`);
 });
 
-/************* Botão finalizar compra *************/
+/************** Pega o click do botao Compra Agora ***************/
 
-// link da api de QRcode - https://goqr.me/api/
-document.getElementById("btn-finalizar-compra").addEventListener("click", function() {
+document.addEventListener("click", function(event) {
+    const botaoBuy = event.target.closest(".btn-buy");
+    if (!botaoBuy) return;
 
-    // Recupera os dados do produto
-    const nome = produtoSelecionado.nome;
-    const preco = produtoSelecionado.preco;
-
-    // Monta o conteúdo do QR Code
-    const dadosQR = `Produto: ${nome} | Preço: R$ ${preco.toFixed(2)}`;
-
-    // Codifica o conteúdo
-    const conteudoQR = encodeURIComponent(dadosQR);
-
-    // Monta a URL da API
-    const urlQR = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${conteudoQR}`;
-
-    // Define a imagem do QR Code
-    document.getElementById("qrcode-produto").src = urlQR;
-
-    // Exibe o QR Code
-    document.getElementById("area-qrcode").classList.remove("d-none");
-
+    adicionarAoCarrinho(botaoBuy);
+    window.location.href = "carrinho.html"; // vai direto para o carrinho
 });
