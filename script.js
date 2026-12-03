@@ -40,7 +40,7 @@ async function carregaProdutos(termo = '', categoria = '') {
                     data-name="${produto.title}" 
                     data-price="${produto.price}" 
                     data-image="${imagemCompleta}">
-              <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+              <span>Adicionar ao Carrinho</span>
             </button>
           </div>
         </div>

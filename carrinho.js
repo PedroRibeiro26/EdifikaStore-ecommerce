@@ -27,9 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             resumoCarrinho.classList.add('d-none'); // Esconde o resumo
             containerItens.innerHTML = `
                 <div class="alert alert-light border text-center p-5 shadow-sm">
-                    <i class="bi bi-cart-x fs-1 text-muted"></i>
                     <h4 class="mt-3">Seu carrinho está vazio</h4>
-                    <p class="text-muted">Adicione produtos da loja para vê-los aqui.</p>
                     <a href="index.html" class="btn text-white mt-2" style="background-color: #ff5900;">
                         Ir para a loja
                     </a>
@@ -58,25 +56,36 @@ document.addEventListener('DOMContentLoaded', () => {
                              style="width: 75px; height: 75px; object-fit: cover;">
                         <div>
                             <h5 class="mb-1 fw-bold">${item.nome}</h5>
-                            <span class="text-muted">${formatarMoeda(item.preco)} cada</span>
                         </div>
                     </div>
 
                     <div class="d-flex align-items-center justify-content-between justify-content-sm-end gap-3 w-100">
-                        <!-- Controle de Quantidade -->
-                        <div class="input-group input-group-sm" style="width: 110px;">
-                            <button class="btn btn-outline-secondary btn-diminuir" data-index="${index}" type="button">-</button>
-                            <input type="text" class="form-control text-center bg-white" value="${item.quantidade}" readonly>
-                            <button class="btn btn-outline-secondary btn-aumentar" data-index="${index}" type="button">+</button>
-                        </div>
+                        <!-- controle de quantidade -->
+
+                        <div class="d-flex flex-column align-items-center gap-1">
+
+                            <div class="d-flex align-items-center gap-1">
+                                <!-- botão de diminuir quantidade -->
+                                <button class="btn btn-outline-secondary btn-sm btn-diminuir" data-index="${index}" type="button">−</button>
+
+                                <!-- valor da quantidade dos itens de cada produto -->
+                                <span class="form-control text-center bg-white" style="width:60px; padding:2px 0; font-size:0.9rem;">${item.quantidade}</span>
+
+                                <!-- botão de aumentar quantidade -->
+                                <button class="btn btn-outline-secondary btn-sm btn-aumentar" data-index="${index}" type="button">+</button>
+                            </div>
+
+                            <!-- Botão Remover -->
+                            <button class="btn btn-outline-danger btn-sm btn-remover" data-index="${index}">
+                                <span>Remover produto</span>
+                            </button>
+                        </div>   
 
                         <!-- Subtotal do item -->
-                        <span class="fw-bold text-nowrap">${formatarMoeda(subtotal)}</span>
-
-                        <!-- Botão Remover -->
-                        <button class="btn btn-outline-danger btn-sm btn-remover" data-index="${index}" title="Remover item">
-                            <i class="bi bi-trash"></i>
-                        </button>
+                        <div class="col-sm-1 col-lg-2">
+                            <span class="text-muted">${formatarMoeda(item.preco)} (un.)</span>
+                            <span class="fw-bold text-nowrap">${formatarMoeda(subtotal)}</span>
+                        </div>    
                     </div>
                 </div>
             `;
