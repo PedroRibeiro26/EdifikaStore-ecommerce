@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Edifika Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header style="position:sticky; top: 0; z-index: 2;">
+        <nav class="navbar navbar-expand-lg mb-4">
+            <!-- lado esquerdo do header -->
+            <div class="container">
+                
+                <a class="navbar-brand text-white fw-bold d-flex" href="index.html" style="font-size: 30px;">
+                        <img src="assets/favicon.png" alt="logo da edifika store" class="bg-light rounded me-2" style="height: 45px;">
+                        Edifika Store</a>
+
+                <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><i class="bi bi-list"></i></button>
+
+                <!-- lado direito do header-->
+                 <div class="collapse navbar-collapse justify-content-end" id="menu">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <div class="rounded-circle mx-2 d-none d-lg-block" style="background-color: #ff5900; padding-bottom: 5px; padding-left: 5px;"></div>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                    <div class="rounded-circle mx-2 d-none d-lg-block" style="background-color: #ff5900; padding-bottom: 5px; padding-left: 5px;"></div>
+                        <li class="nav-item"><a class="nav-link" href="sobrenos.html">Sobre nós</a></li>
+                    <div class="rounded-circle mx-2 d-none d-lg-block" style="background-color: #ff5900; padding-bottom: 5px; padding-left: 5px;"></div>
+                        <li class="nav-item"><a class="nav-link" href="carrinho.html">Carrinho</a></li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0 account"><a class="nav-link account-a" href="login.html">Minha conta</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container d-flex justify-content-center my-5">
+    <div class="bg-dark p-4 p-md-5 col-12 col-lg-9 rounded-5 row">
+        
+        <!-- LADO ESQUERDO (6 colunas) -->
+        <div class="col-12 col-md-6 pe-md-5 pb-4 pb-md-0 divisoria-login">
+            <h2 class="fw-bold text-light">ENTRAR</h2>
+            <small class="fw-bold text-light">Faça login</small>
+            
+            <form class="mt-4">
+                <input class="form-control rounded-3 mb-3 account-form" type="email" placeholder="E-mail">
+                <input class="form-control rounded-3 mb-3 account-form" type="password" placeholder="Senha">
+                <button class="btn btn-primary w-100 my-2 rounded-5 login-button">LOGIN</button>
+            </form>
+            
+            <a class="nav-link text-center text-light mt-2" href="#"><small>Esqueci minha senha</small></a>
+        </div>
+
+        <!-- LADO DIREITO (6 colunas) -->
+        <div class="col-12 col-md-6 ps-md-5 pt-4 pt-md-0">
+            <h2 class="fw-bold text-light">CADASTRE-SE</h2>
+            <small class="fw-bold text-light">Crie sua conta</small>
+            
+            <form class="mt-4">
+                <input class="form-control rounded-3 mb-3 account-form" type="email" placeholder="E-mail">
+                <input class="form-control rounded-3 mb-3 account-form" type="password" placeholder="Senha">
+                <input class="form-control rounded-3 mb-3 account-form" type="password" placeholder="Confirme a senha">
+                <button class="btn btn-primary w-100 my-2 rounded-5 login-button">CADASTRAR</button>
+            </form>
+            <small class="text-light text-center">Ao se cadastrar você concorda com os <a href="#">Termos e Privacidade</a></small>
+        </div>
+
+    </div>
+</main>
+
+        <!--footer-->
+
+    <footer class="text-white text-center mt-5 pt-5 pb-3">
+        <div class="footer-columns d-flex flex-wrap">
+            <div class="footer-column">
+                <!-- primeira coluna -->
+                <h5>Institucional</h5>
+                <ul>
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Central de ajuda</a></li>
+                    <li><a href="#">Fale conosco</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <!-- segunda coluna -->
+                <h5>Minha conta</h5>
+                <ul>
+                    <li><a href="#">Meus pedidos</a></li>
+                    <li><a href="#">Lista de desejos</a></li>
+                    <li><a href="#">Carrinho</a></li>
+                    <li><a href="#">Acompanhar entrega</a></li>
+                    <li><a href="#">Dados cadastrais</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <!-- terceira coluna -->
+                <h5>Corporativo</h5>
+                <ul>
+                <li><a href="#">Empresa</a></li>
+                <li><a href="#">Quero ser um franqueado</a></li>
+                <li><a href="#">Divulgue sua marca</a></li>
+                <li><a href="#">Indique um ponto</a></li>
+                <li><a href="#">Trabalhe conosco</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr>
+        <!-- direitos autorais -->
+        <div class="footer-bottom text-center mt-3">
+            <small>Consulte as condições promocionais e regulamentos na página:</small>
+            <small>Avenida Patinho Feio, 123 - Cidade Feliz/RS, CEP 12345-678</small><br>
+            <small>faleconosco@edifikastore.com</small>
+        </div>
+
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

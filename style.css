@@ -278,3 +278,25 @@ footer {
     border-radius: 50%;
     margin: 25px;
 }
+
+.account-form {
+    border: none;
+}
+
+.account-form:focus {
+  border-color: #ff5900 !important; /* Borda laranja da sua marca */
+  box-shadow: 0 0 0 0.25rem rgba(255, 102, 0, 0.411) !important; /* Brilho suave laranja */
+  outline: none;
+}
+
+.login-button {
+    background-color: #cf5c1d;
+    border-color: #cf5c1d;
+    font-weight: bold;
+}
+
+.login-button:hover {
+    background-color: #ff5900;
+    border-color: #ff5900;
+    color: black;
+}
