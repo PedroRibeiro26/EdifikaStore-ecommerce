@@ -95,7 +95,20 @@
     font-size: large;
 }
 .nav-link:hover{
+    color: #ff5900 !important;
+}
+
+.account {
+    background-color: #e76924;
+    border-radius: 30px;
+}
+
+.account-a:hover {
     color: black !important;
+}
+
+.account:hover {
+    background-color: #ff5900;
 }
 
 h1 {
@@ -103,7 +116,7 @@ h1 {
 }
 
 #carouselIndicators {
-    max-width: 900px;
+    max-width: 1100px;
     margin-left: auto;
     margin-right: auto;
     border-radius: 12px;

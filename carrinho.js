@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>   
 
                         <!-- Subtotal do item -->
-                        <div class="col-sm-1 col-lg-2">
+                        <div class="col-sm-1 col-lg-3">
                             <span class="text-muted">${formatarMoeda(item.preco)} (un.)</span>
                             <span class="fw-bold text-nowrap">${formatarMoeda(subtotal)}</span>
                         </div>    
