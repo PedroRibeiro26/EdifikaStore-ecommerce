@@ -300,3 +300,25 @@ footer {
     border-color: #ff5900;
     color: black;
 }
+
+/* cálculo de frete no carrinho */
+.frete-input:focus {
+    border-color: #ff5900 !important; /* mesma borda laranja do .account-form */
+    box-shadow: 0 0 0 0.25rem rgba(255, 102, 0, 0.411) !important;
+    outline: none;
+}
+
+.btn-frete {
+    --bs-btn-color: #f8732b;
+    --bs-btn-border-color: #f8732b;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #f8732b;
+    --bs-btn-hover-border-color: #f8732b;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #ff5900;
+    --bs-btn-active-border-color: #ff5900;
+    --bs-btn-disabled-color: #f8732b;
+    --bs-btn-disabled-border-color: #f8732b;
+    --bs-btn-focus-shadow-rgb: 248, 115, 43;
+    white-space: nowrap;
+}

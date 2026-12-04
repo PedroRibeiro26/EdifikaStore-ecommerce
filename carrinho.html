@@ -63,6 +63,21 @@
                 </div>
             </div>
 
+            <!-- Cálculo de frete -->
+                <div id="area-frete" class="text-center text-md-start mt-4">
+                    <label for="cep-frete" class="form-label small text-muted mb-1">Frete e prazo de entrega</label>
+                    <div class="d-flex justify-content-center justify-content-md-start gap-2">
+                        <input id="cep-frete" type="text" inputmode="numeric" maxlength="9"
+                               class="form-control form-control-sm frete-input"
+                               placeholder="00000-000" autocomplete="postal-code" style="width: 120px;">
+                        <button id="btn-calcular-frete" type="button" class="btn btn-sm btn-frete">
+                            <i class="bi bi-truck me-1"></i><span>Calcular</span>
+                        </button>
+                    </div>
+                    <!-- resultado do frete (a altura mínima evita que a barra "pule") -->
+                    <div id="resultado-frete" class="small mt-1" style="min-height: 1.3em;" role="status"></div>
+                </div>
+
             <!-- QR Code de pagamento -->
             <div id="area-qrcode" class="mt-4 d-none text-center">
                 <p class="fw-bold mb-2">QR Code para finalizar a compra</p>
@@ -128,6 +143,7 @@
     </footer>
 
     <script src="carrinho.js"></script>
+    <script src="frete.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
