@@ -1,57 +1,98 @@
-# EdifikaStore
-Projeto de um site de venda de materiais de construção, um protótipo de e-commerce que pode ser ajustado para qualquer comercio que deseja vender online.
+# Edifika Store | E-commerce de Materiais de Construção
+
+Protótipo de loja virtual de materiais de construção, com catálogo de produtos, busca, filtro por categorias e carrinho de compras. Foi desenvolvido para praticar conceitos de comércio digital e pode ser adaptado para qualquer comércio que queira vender online.
+
+🔗 **Acesse o site:** [edifikacommerce.vercel.app](https://edifikacommerce.vercel.app)
+
+> Projeto desenvolvido em dupla durante o curso de Sistemas para Internet.
 
 ---
 
-## 📌 Escopo do Projeto  
+## ✨ Funcionalidades
 
-### ✨ Funcionalidades Principais  
-- **Catálogo de Produtos** → Exibição dos produtos com imagens, descrições, categorias e valores em Real (BRL).  
-- **Busca de Produtos** → Barra de pesquisa que procura em tempo real um produto desejado pelo nome fazendo a busca pela API.  
-- **Filtros por Categoria** → O usuário pode filtrar os produtos por categorias disponíveis na loja.
-- **Carrinho de Compras** → Adição e remoção de produtos no carrinho, controle de quantidades e cálculo automático do valor total.
-- **Pagamento via QR Code** → Geração de QR Code com os dados da transação.  
-- **Integração com APIs** → Consumo assíncrono de dados reais de produtos via DummyJSON (EdifikaAPI) utilizando Fetch API e async/await.
-  - API pública de QR Code para gerar o código de pagamento.  
+- **Catálogo de produtos:** cards com imagem, nome e preço em reais (BRL)
+- **Busca de produtos:** pesquisa pelo nome do produto, consultando a API
+- **Filtro por categorias:** botões de categoria que atualizam a lista de produtos
+- **Carrossel de promoções** na página inicial
+- **Carrinho de compras:**
+  - adicionar produtos pela página inicial
+  - aumentar ou diminuir a quantidade de cada item
+  - remover produtos
+  - cálculo automático do subtotal e do total
+  - carrinho salvo no navegador (`localStorage`), que não se perde ao recarregar a página
+- **Finalizar pedido com QR Code:** gera um QR Code com o resumo do pedido (itens, quantidades e total)
+- **Páginas institucionais:** Sobre nós e Contato
+- **Layout responsivo**, com menu que se adapta ao celular
 
----
-
-## 🛠️ Tecnologias Utilizadas  
-
-### Frontend  
-- **HTML5, CSS3 e JavaScript (ES6+)** → Estrutura semântica, estilização customizada e lógica da aplicação.
-- **Bootstrap 5** → Grid responsivo, componentes de interface (cards, navbar, modais/offcanvas) e utilitários.
-- **Bootstrap Icons / Font Awesome** → Ícones para o carrinho, busca e elementos de navegação.
-
-### Backend / Integrações  
-- **DummyJSON API / Edifika API** → Modificada internamente para virar API pessoal e buscar informações sobre os materiais de construção.  
-- **QR Code API** → geração do código de pagamento  
-
-### Outras ferramentas  
-- **GitHub** → controle de versão e hospedagem do repositório  
+> O QR Code representa o resumo do pedido e é uma simulação de pagamento. O projeto não processa pagamentos reais.
 
 ---
 
-## 🎯 Objetivos  
-- Criar um site funcional que permita **buscar, filtrar, comprar e pagar por produtos online**.  
-- Utilizar **APIs externas e internas** para enriquecer a experiência do usuário.  
-- Aplicar boas práticas de organização de código front-end, responsividade com Bootstrap 5 e versionamento com Git. 
+## 🛠️ Tecnologias
+
+**Front-end**
+- HTML5, CSS3 e JavaScript (ES6+)
+- Bootstrap 5.3.3: grid responsivo, navbar, carrossel e componentes
+- Bootstrap Icons
+
+**Back-end e integrações**
+- API própria de produtos (Node.js e Express), hospedada no Render, com os endpoints de produtos, busca, categorias e imagens
+- Fetch API com `async/await` para consumir a API
+- API pública [QR Server](https://goqr.me/api/) para gerar o QR Code
+
+**Ferramentas**
+- Git e GitHub: versionamento
+- Vercel: hospedagem do front-end
 
 ---
 
-## 💡 Motivo do Projeto  
-O projeto nasceu da pura necessidade de prática e do interesse em **explorar conceitos de comércio digital**, unindo diversão e aprendizado profissional em uma aplicação.  
+## 📂 Estrutura do projeto
+
+```
+EdifikaStore-ecommerce/
+├── assets/          # imagens do site
+├── index.html       # página inicial (carrossel, busca, categorias e produtos)
+├── carrinho.html    # página do carrinho
+├── contato.html     # página de contato
+├── sobrenos.html    # página institucional
+├── script.js        # produtos, busca, categorias e adicionar ao carrinho
+├── carrinho.js      # lógica do carrinho e geração do QR Code
+├── style.css        # estilos personalizados
+└── README.md
+```
 
 ---
 
-## 🚀 Como Executar o Projeto  
-1. Clone este repositório:  
-   ```bash
-   git clone [https://github.com/PedroRibeiro26/EdifikaStore-ecommerce.git]
+## 🚀 Como executar localmente
 
-   cd nome-pasta
+1. Clone o repositório:
 
-   Execute o index.html
-   ```
+```bash
+git clone https://github.com/PedroRibeiro26/EdifikaStore-ecommerce.git
+```
 
-   ### Você pode acessar o projeto pelo link [EdifikaStore](https://edifikacommerce.vercel.app/)
+2. Entre na pasta do projeto:
+
+```bash
+cd EdifikaStore-ecommerce
+```
+
+3. Abra o arquivo `index.html` no navegador.
+
+Os produtos são carregados da API online, então é necessário ter conexão com a internet.
+
+---
+
+## 🎯 Objetivos do projeto
+
+- Criar um site funcional em que o usuário possa buscar, filtrar e escolher produtos online
+- Consumir uma API própria com a Fetch API
+- Organizar o código front-end e aplicar responsividade com Bootstrap 5
+- Praticar versionamento com Git e trabalho em equipe
+
+---
+
+## 👥 Autores
+
+- [PedroRibeiro26](https://github.com/PedroRibeiro26)
+- [ArthurPires84](https://github.com/ArthurPires84)
