@@ -2,13 +2,13 @@
 
 Protótipo de loja virtual de materiais de construção, com catálogo de produtos, busca, filtro por categorias e carrinho de compras. Foi desenvolvido para praticar conceitos de comércio digital e pode ser adaptado para qualquer comércio que queira vender online.
 
-🔗 **Acesse o site:** [edifikacommerce.vercel.app](https://edifikacommerce.vercel.app)
+ **Acesse o site:** [edifikacommerce.vercel.app](https://edifikacommerce.vercel.app)
 
 > Projeto desenvolvido em dupla durante o curso de Sistemas para Internet.
 
 ---
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
 - **Catálogo de produtos:** cards com imagem, nome e preço em reais (BRL)
 - **Busca de produtos:** pesquisa pelo nome do produto, consultando a API
@@ -28,7 +28,7 @@ Protótipo de loja virtual de materiais de construção, com catálogo de produt
 
 ---
 
-## 🛠️ Tecnologias
+##  Tecnologias
 
 **Front-end**
 - HTML5, CSS3 e JavaScript (ES6+)
@@ -46,7 +46,7 @@ Protótipo de loja virtual de materiais de construção, com catálogo de produt
 
 ---
 
-## 📂 Estrutura do projeto
+##  Estrutura do projeto
 
 ```
 EdifikaStore-ecommerce/
@@ -63,7 +63,7 @@ EdifikaStore-ecommerce/
 
 ---
 
-## 🚀 Como executar localmente
+##  Como executar localmente
 
 1. Clone o repositório:
 
@@ -83,7 +83,7 @@ Os produtos são carregados da API online, então é necessário ter conexão co
 
 ---
 
-## 🎯 Objetivos do projeto
+##  Objetivos do projeto
 
 - Criar um site funcional em que o usuário possa buscar, filtrar e escolher produtos online
 - Consumir uma API própria com a Fetch API
@@ -92,7 +92,7 @@ Os produtos são carregados da API online, então é necessário ter conexão co
 
 ---
 
-## 👥 Autores
+##  Autores
 
 - [PedroRibeiro26](https://github.com/PedroRibeiro26)
 - [ArthurPires84](https://github.com/ArthurPires84)
